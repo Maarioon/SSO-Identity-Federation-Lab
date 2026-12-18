@@ -1,4 +1,4 @@
-# keycloak-sso-federation
+# SSO-Identity-Federation-Lab
 
 Central SSO for internal tools. Keycloak is the identity provider; applications stop keeping their own passwords and trust it instead. This repo holds the realm definition, the Docker Compose stack for local and staging use, and two reference service providers:
 
