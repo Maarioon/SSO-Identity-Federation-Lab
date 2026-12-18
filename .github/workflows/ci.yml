@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Realm JSON parses
+        run: python -c "import json,sys; json.load(open('keycloak/realm-acme.json'))"
+      - name: Python syntax
+        run: python -m py_compile saml-app/app.py scripts/decode_saml.py
+      - name: Compose file is valid
+        run: |
+          cp .env.example .env
+          sed -i 's/=$/=ci-placeholder/' .env
+          docker compose config -q
+          docker compose --profile edge config -q
+      - name: nginx config is valid
+        run: docker run --rm -v "$PWD/proxy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" --add-host keycloak:127.0.0.1 nginx:1.27-alpine nginx -t
