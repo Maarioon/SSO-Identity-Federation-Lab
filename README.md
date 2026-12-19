@@ -1,6 +1,6 @@
 # SSO-Identity-Federation-Lab
 
-> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md).** It walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
+> **New here? Start with the [step-by-step guide](docs/STEP-BY-STEP.md)** and the **[hands-on walkthrough](docs/WALKTHROUGH.md).** The guide walks through prerequisites, setup, building each component, deploying, verifying, troubleshooting and adapting the project to your own.
 
 Central SSO for internal tools. Keycloak is the identity provider; applications stop keeping their own passwords and trust it instead. This repo holds the realm definition, the Docker Compose stack for local and staging use, and two reference service providers:
 
